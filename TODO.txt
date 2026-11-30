@@ -4,7 +4,7 @@ Firefighting game for the Atari 8-bit
 Bill Kendrick <bill@newbreedsoftware.com>
 https://www.newbreedsoftware.com/firefighter/
 
-2023-08-18 - 2026-11-27
+2023-08-18 - 2026-11-30
 
  * Multicolor update fixes:
    + Display GRAPHICS 0 text properly on title
@@ -12,6 +12,7 @@ https://www.newbreedsoftware.com/firefighter/
    + Proper colors on title
    + Player can walk through fire
    + Possibly other fire &/or water bugs?
+   + Update screenshot & docs
 
  * More levels
 
@@ -23,3 +24,5 @@ https://www.newbreedsoftware.com/firefighter/
    https://atariage.com/manual_html_page.php?SoftwareID=2448
    (h/t Chris Chiesa for discussing twinstick accessibility)
 
+ * Adjust Level 7 to prevent softlock
+   h/t Itay Chamiel
