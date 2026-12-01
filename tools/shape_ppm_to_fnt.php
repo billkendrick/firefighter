@@ -3,11 +3,32 @@
 /*
   Convert a PPM pixmap image into a multicolor Atari character set font
 
+  Every pixel (for the Atari) should be two pixels wide (in the pixmap).
+  (Left pixel will be examined; right will be ignored.)
+
+  First row of the input image should contain one pixel for each of the
+  colors the rest of the image will contain, so they may be mapped to
+  those COLPF registers on the Atari:
+
+   * Background -- binary 00
+   * Color 1 -- binary 01
+   * Color 2 -- binary 10
+   * Color 3 -- binary 11
+   * Color 3 -- binary 11 again
+     + With the high bit set on a character in screen memory, the Atari
+       uses a "5th color" from the palette wherever the '11' bits appear
+   * "No animation change" -- only on the bottom half
+     + Use in shapes where the 2nd tile set should be identical to the
+       1st tile set; i.e., they will be static, and not animated
+       (Just to help reduce work required when editing the source image,
+       and to ensure that non-animated shapes don't drift and end up
+       with unexpected animations / flickering pixels.)
+
   Firefighting game for the Atari 8-bit
   Bill Kendrick <bill@newbreedsoftware.com>
   https://www.newbreedsoftware.com/firefighter/
 
-  Last updated: 2027-11-27
+  Last updated: 2027-12-01
 */
 
 if ($argc < 3) {
@@ -67,9 +88,22 @@ for ($x = 0; $x < 5; $x++) {
   $colors[sprintf("%02x%02x%02x", $r, $g, $b)] = min($x, 3);
 }
 
+/* The next 2 pixels represent a "no animation" color.
+   Should only be used on the 2nd half of the image, and
+   indicate where the shapes from 1st half of the image
+   (two tile rows above) should be re-used.
+*/
+$r = ord(fgetc($fi));
+$g = ord(fgetc($fi));
+$b = ord(fgetc($fi));
+$_ = ord(fgetc($fi));
+$_ = ord(fgetc($fi));
+$_ = ord(fgetc($fi));
+
+$repeat_color = sprintf("%02x%02x%02x", $r, $g, $b);
 
 /* Skip the rest of the first row... */
-for ($x = 5; $x < 256; $x++) {
+for ($x = 6; $x < 256; $x++) {
   $r = ord(fgetc($fi));
   $g = ord(fgetc($fi));
   $b = ord(fgetc($fi));
@@ -79,7 +113,7 @@ for ($x = 5; $x < 256; $x++) {
 }
 
 
-/* Read the remaining row to collect the pixels */
+/* Read the remaining rows to collect the pixels */
 $font = array();
 for ($y = 0; $y < 64; $y++) {
   $font[$y] = array();
@@ -91,7 +125,17 @@ for ($y = 0; $y < 64; $y++) {
     $c3 = get_color($fi);
     $c4 = get_color($fi);
 
-    $font[$y][$x * 2] = $c1 << 6 | $c2 << 4 | $c3 << 2 | $c4;
+    if ($c1 == -1 || $c2 == -1 || $c3 == -1 || $c4 == -1) {
+      /* One or more 'repeat' colors; just repeat the whole 4-pixel (1 byte) row */
+      if ($y < 32) {
+        fprintf(STDERR, "Can't use repeat color in first half! (Found one at ~%d,%d)\n", $x * 8, $y);
+        exit(1);
+      } else {
+        $font[$y][$x * 2] = $font[$y - 32][$x * 2];
+      }
+    } else {
+      $font[$y][$x * 2] = $c1 << 6 | $c2 << 4 | $c3 << 2 | $c4;
+    }
 
     /* Four pixels (of one character), right half of tile */
     $c1 = get_color($fi);
@@ -99,7 +143,16 @@ for ($y = 0; $y < 64; $y++) {
     $c3 = get_color($fi);
     $c4 = get_color($fi);
 
-    $font[$y][$x * 2 + 1] = $c1 << 6 | $c2 << 4 | $c3 << 2 | $c4;
+    if ($c1 == -1 || $c2 == -1 || $c3 == -1 || $c4 == -1) {
+      if ($y < 32) {
+        fprintf(STDERR, "Can't use repeat color in first half! (Found one at ~%d,%d)\n", $x * 8 + 4, $y);
+        exit(1);
+      } else {
+        $font[$y][$x * 2 + 1] = $font[$y - 32][$x * 2 + 1];
+      }
+    } else {
+      $font[$y][$x * 2 + 1] = $c1 << 6 | $c2 << 4 | $c3 << 2 | $c4;
+    }
   }
 }
 
@@ -137,9 +190,10 @@ fclose($fo);
 
 
 /* Read a pixel from the pixmap file, and look up which
-   color (0, 1, 2, or 3) it represents & return that value. */
+   color (0, 1, 2, or 3) it represents & return that value.
+   If it's the 'repeat' color, returns -1. */
 function get_color($fi) {
-  global $colors;
+  global $colors, $x, $y, $repeat_color;
 
   $r = ord(fgetc($fi));
   $g = ord(fgetc($fi));
@@ -149,6 +203,11 @@ function get_color($fi) {
   $_ = ord(fgetc($fi));
 
   $rgb = sprintf("%02x%02x%02x", $r, $g, $b);
+
+  if ($rgb == $repeat_color) {
+    return -1;
+  }
+
   if (!array_key_exists($rgb, $colors)) {
     fprintf(STDERR, "Unrecognized RGB %s at %d,%d\n", $rgb, $x, $y);
     exit(1);

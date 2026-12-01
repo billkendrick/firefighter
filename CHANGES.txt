@@ -4,11 +4,17 @@ Firefighting game for the Atari 8-bit
 Bill Kendrick <bill@newbreedsoftware.com>
 https://www.newbreedsoftware.com/firefighter/
 
-0.2-beta-1 (2026-11-27) WIP:
+0.2-beta-1 (2026-12-01) WIP:
  * Graphics:
    * WIP - Multicolor graphics
+ * Under the hood:
+   * Tile graphics font image can contain a color that
+     indicates the a tile in the 2nd animation frame tileset
+     should just repeat the 1st one (i.e., it's not animated;
+     that way, each static shape doesn't need to be drawn twice)
  * Documentation:
    * TODO - Document how multicolor graphics work
+   * TODO - Document 'repeat' color in source image
 
 0.1-beta-11 (2026-11-22):
  * Splash:
