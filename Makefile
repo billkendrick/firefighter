@@ -354,3 +354,6 @@ data/silh.dat:	img-src/silh.pbm tools/pbm2pmg.php
 fonts/fireshap.fnt: fonts/firefite-hirez-multicolor-font.ppm tools/shape_ppm_to_fnt.php
 	tools/shape_ppm_to_fnt.php fonts/firefite-hirez-multicolor-font.ppm fonts/fireshap.fnt
 
+fonts/firetext.fnt: fonts/firetext.pbm tools/font_pbm_to_fnt.php
+	tools/font_pbm_to_fnt.php fonts/firetext.pbm fonts/firetext.fnt
+
