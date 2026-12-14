@@ -4,12 +4,9 @@ Firefighting game for the Atari 8-bit
 Bill Kendrick <bill@newbreedsoftware.com>
 https://www.newbreedsoftware.com/firefighter/
 
-2023-08-18 - 2026-11-30
+2023-08-18 - 2026-12-14
 
  * Multicolor update fixes:
-   + Display GRAPHICS 0 text properly on title
-   + Display GRAPHICS 0 text properly top of game
-   + Proper colors on title
    + Player can walk through fire
    + Possibly other fire &/or water bugs?
    + Update screenshot & docs
@@ -17,8 +14,6 @@ https://www.newbreedsoftware.com/firefighter/
  * More levels
 
  * Level editor?
-
- * Delete `obj/splash1.xex` during `make clean` :^|
 
  * Consider Sega Genesis two-button controls, a la Atari Lynx "Robotron: 2084"?
    https://atariage.com/manual_html_page.php?SoftwareID=2448

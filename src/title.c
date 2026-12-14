@@ -70,21 +70,21 @@ void title_dlist = {
   DL_DLI(DL_GRAPHICS12), // Item Row 1 Images
   DL_LMS(DL_GRAPHICS12),
   (scr_mem + LINE_HELP_1 + 40), // repeat row
-  DL_BLK6,
+  DL_DLI(DL_BLK6),
 
   DL_GRAPHICS0, // Item Row 2 Desc
   DL_DLI(DL_BLK2),
   DL_DLI(DL_GRAPHICS12), // Item Row 2 Images
   DL_LMS(DL_GRAPHICS12),
   (scr_mem + LINE_HELP_2 + 40), // repeat row
-  DL_BLK6,
+  DL_DLI(DL_BLK6),
 
   DL_GRAPHICS0, // Item Row 3 Desc
   DL_DLI(DL_BLK2),
   DL_DLI(DL_GRAPHICS12), // Item Row 3 Images
   DL_LMS(DL_GRAPHICS12),
   (scr_mem + LINE_HELP_3 + 40), // repeat row
-  DL_BLK6,
+  DL_DLI(DL_BLK6),
 
   DL_BLK2,
 
