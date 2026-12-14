@@ -4,7 +4,7 @@ Firefighting game for the Atari 8-bit
 Bill Kendrick <bill@newbreedsoftware.com>
 https://www.newbreedsoftware.com/firefighter/
 
-0.2-beta-1 (2026-12-01) WIP:
+0.2-beta-1 (2026-12-14) WIP:
  * Graphics:
    * WIP - Multicolor graphics
  * Under the hood:

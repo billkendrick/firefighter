@@ -5,7 +5,7 @@
   Bill Kendrick <bill@newbreedsoftware.com>
   https://www.newbreedsoftware.com/firefighter/
 
-  2023-08-13 - 2026-10-11
+  2023-08-13 - 2026-12-14
 */
 
 #define ANIM_ENABLE 8
@@ -13,8 +13,10 @@
 
 extern void * OLDVEC;
 
-void dli(void);
-void dli_vbi(void);
+void dli_title(void);
+void dli_vbi_title(void);
+void dli_game(void);
+void dli_vbi_game(void);
 
 #ifdef DISK
 void hs_dli(void);

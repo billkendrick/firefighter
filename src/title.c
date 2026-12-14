@@ -5,7 +5,7 @@
   Bill Kendrick <bill@newbreedsoftware.com>
   https://www.newbreedsoftware.com/firefighter/
 
-  2023-08-13 - 2026-11-27
+  2023-08-13 - 2026-12-14
 */
 
 #include <atari.h>
@@ -162,13 +162,13 @@ char show_title(void) {
   /* Enable DLI rotuine */
   ANTIC.nmien = NMIEN_VBI;
   while (ANTIC.vcount < 124);
-  OS.vdslst = (void *) dli;
+  OS.vdslst = (void *) dli_title;
   ANTIC.nmien = NMIEN_VBI | NMIEN_DLI;
 
   /* Enable VBI routine to start each frame with dli #1 */
   OLDVEC = OS.vvblkd;
   OS.critic = 1;
-  OS.vvblkd = (void *) dli_vbi;
+  OS.vvblkd = (void *) dli_vbi_title;
   OS.critic = 0;
 
   /* Title & Credits */

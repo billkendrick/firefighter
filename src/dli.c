@@ -14,10 +14,15 @@
 
 void * OLDVEC;
 
-void dli1(void);
-void dli2(void);
+void dli_game1(void);
+void dli_game2(void);
 
-void dli(void) {
+void dli_title(void) {
+  /* FIXME */
+  asm("rti");
+}
+
+void dli_game(void) {
   asm("pha");
 
   asm("lda %w", (unsigned)&PAGE6.font_top);
@@ -34,16 +39,17 @@ void dli(void) {
   asm("lda %w", (unsigned)&PAGE6.color_bak); // <== Background color (black)
   asm("sta %w", (unsigned)&GTIA_WRITE.colbk);
 
-  asm("lda # <%v", dli1);
+  /* N.B. Start with the 2nd one */
+  asm("lda # <%v", dli_game2);
   asm("sta %w", (unsigned)&OS.vdslst);
-  asm("lda # >%v", dli1);
+  asm("lda # >%v", dli_game2);
   asm("sta %w", ((unsigned)&OS.vdslst) + 1);
 
   asm("pla");
   asm("rti");
 }
 
-void dli1(void) {
+void dli_game1(void) {
   /* Push registers */
   asm("pha");
   asm("txa");
@@ -87,9 +93,9 @@ void dli1(void) {
   asm("inx");
 
   /* Chain to the next "2nd row" DLI */
-  asm("lda # <%v", dli2);
+  asm("lda # <%v", dli_game2);
   asm("sta %w", (unsigned)&OS.vdslst);
-  asm("lda # >%v", dli2);
+  asm("lda # >%v", dli_game2);
   asm("sta %w", ((unsigned)&OS.vdslst) + 1);
 
   /* Pop registers & return */
@@ -101,7 +107,7 @@ void dli1(void) {
   asm("rti");
 }
 
-void dli2(void) {
+void dli_game2(void) {
   /* Push registers */
   asm("pha");
   asm("txa");
@@ -146,9 +152,9 @@ void dli2(void) {
   asm("inx");
 
   /* Chain to the next "1st row" DLI */
-  asm("lda # <%v", dli1);
+  asm("lda # <%v", dli_game1);
   asm("sta %w", (unsigned)&OS.vdslst);
-  asm("lda # >%v", dli1);
+  asm("lda # >%v", dli_game1);
   asm("sta %w", ((unsigned)&OS.vdslst) + 1);
 
   /* Pop registers & return */
@@ -160,11 +166,33 @@ void dli2(void) {
   asm("rti");
 }
 
-void dli_vbi(void) {
+void dli_vbi_game(void) {
   /* Start display with the first DLI */
-  asm("lda # <%v", dli);
+  asm("lda # <%v", dli_game);
   asm("sta %w", (unsigned)&OS.vdslst);
-  asm("lda # >%v", dli);
+  asm("lda # >%v", dli_game);
+  asm("sta %w", ((unsigned)&OS.vdslst) + 1);
+
+  /* Flip between the game character sets */
+  asm("lda %w", (unsigned)&OS.rtclok[2]);
+  asm("lsr"); // Slow it down
+  asm("lsr");
+  asm("and %w", (unsigned)&PAGE6.anim); // Truncate all but "8" bit (0x08 in normal situations)
+  asm("adc %w", (unsigned)&PAGE6.font); // Add the character set base (is there a better way of doing this? -bjk 2023.08.13)
+  asm("adc #2"); // Add offset into top-half font
+  asm("sta %w", (unsigned)&PAGE6.font_top); // Store it, for the main DLI and DLI #1 to use
+  asm("adc #4"); // Add more offset into bottom-half font
+  asm("sta %w", (unsigned)&PAGE6.font_bot); // Store it, for DLI #2 to use
+
+  asm("jmp (%v)", OLDVEC);
+}
+
+
+void dli_vbi_title(void) {
+  /* Start display with the first DLI */
+  asm("lda # <%v", dli_title);
+  asm("sta %w", (unsigned)&OS.vdslst);
+  asm("lda # >%v", dli_title);
   asm("sta %w", ((unsigned)&OS.vdslst) + 1);
 
   /* Flip between the game character sets */

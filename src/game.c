@@ -5,7 +5,7 @@
   Bill Kendrick <bill@newbreedsoftware.com>
   https://www.newbreedsoftware.com/firefighter/
 
-  2023-08-15 - 2026-10-11
+  2023-08-15 - 2026-12-14
 */
 
 #include <atari.h>
@@ -548,14 +548,14 @@ void setup_game_screen(void) {
   dlist[1] = DL_BLK8;
   dlist[2] = DL_BLK4;
 
-  dlist[3] = DL_LMS(DL_DLI(DL_GRAPHICS2));
+  dlist[3] = DL_LMS(DL_GRAPHICS2);
   dlist[4] = (int) scr_mem & 0xFF;
   dlist[5] = (int) scr_mem >> 8;
   dlist[6] = DL_BLK1;
 
-  dlist[7] = DL_GRAPHICS0;
+  dlist[7] = DL_DLI(DL_GRAPHICS0);
 
-  dlist[8] = DL_DLI(DL_BLK1);
+  dlist[8] = DL_BLK1;
 
   scr_adr = (int) scr_mem + 60;
   idx = 9;
@@ -585,13 +585,13 @@ void setup_game_screen(void) {
   /* Enable DLI */
   ANTIC.nmien = NMIEN_VBI;
   while (ANTIC.vcount < 124);
-  OS.vdslst = (void *) dli;
+  OS.vdslst = (void *) dli_game;
   ANTIC.nmien = NMIEN_VBI | NMIEN_DLI;
 
   /* Enable VBI routine to start each frame with dli #1 */
   OLDVEC = OS.vvblkd;
   OS.critic = 1;
-  OS.vvblkd = (void *) dli_vbi;
+  OS.vvblkd = (void *) dli_vbi_game;
   OS.critic = 0;
 
   /* Enable the screen */
