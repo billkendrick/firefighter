@@ -33,6 +33,14 @@ extern char high_score_name[4];
 
 #define draw_item(pos,c) POKE(scr_mem + pos, c); POKE(scr_mem + pos + 1, c + 1);
 
+/* A thin | shape on the right side of a character,
+   to prefix ahead of inverse video text (that would
+   normally have a non-inverse space); since font is 7x7
+   and up against the left side of characters, this lets
+   us "contain" the text pixels, so they don't "spill out" */
+#define INV_PREFIX_BAR 64
+
+/* Local function prototypes */
 void show_controls(void);
 
 /* Where in screen memory (`src_mem`) different parts of the
@@ -248,6 +256,7 @@ char show_title(void) {
   draw_text("START/FIRE: BEGIN - OPTION: SWAP STICKS", scr_mem + LINE_START + 0);
   draw_text_inv("START", scr_mem + LINE_START + 0);
   draw_text_inv("FIRE", scr_mem + LINE_START + 6);
+  POKE(scr_mem + LINE_START + 19, INV_PREFIX_BAR);
   draw_text_inv("OPTION", scr_mem + LINE_START + 20);
 
 #ifdef DISK
@@ -257,6 +266,7 @@ char show_title(void) {
   draw_text_inv("?", scr_mem + LINE_LEVEL + 33);
   level_pos = LINE_LEVEL + 23; /* FIXME #define */
 #else
+  POKE(scr_mem + LINE_LEVEL + 6, INV_PREFIX_BAR);
   draw_text("SELECT: STARTING LEVEL --", scr_mem + LINE_LEVEL + 7);
   draw_text_inv("SELECT", scr_mem + LINE_LEVEL + 7);
   level_pos = LINE_LEVEL + 30; /* FIXME #define */
@@ -267,6 +277,7 @@ char show_title(void) {
   /* High score */
 #ifdef DISK
   draw_text("HIGH SCORE: ------ --- - H: HIGH SCORES", scr_mem + LINE_HIGH + 0);
+  POKE(scr_mem + LINE_HIGH + 24, INV_PREFIX_BAR);
   draw_text_inv("H", scr_mem + LINE_HIGH + 25);
   hs_pos = LINE_HIGH + 12; /* FIXME #define */
 #else
