@@ -180,7 +180,7 @@ char show_title(void) {
   OS.critic = 0;
 
   /* Title & Credits */
-  draw_text("NEW BREED SOFTWARE PRESENTS:", scr_mem + 6);
+  draw_text("New Breed Software presents:", scr_mem + 6);
   draw_text("@ FIREFIGHTER! @", scr_mem + 40 + 2);
 
   draw_text("bill kendrick", scr_mem + LINE_BY_1 + 1);
