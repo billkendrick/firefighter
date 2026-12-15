@@ -12,6 +12,9 @@ https://www.newbreedsoftware.com/firefighter/
    + Possibly other fire &/or water bugs?
    + Update screenshot & docs
 
+ * Show "Rescue people" when hitting exit before
+   everyone is rescued
+
  * More levels
 
  * Level editor?

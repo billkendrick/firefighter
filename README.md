@@ -262,15 +262,21 @@ Developed 2023-08-13 - 2026-12-15
 > by Gianluca Renzi, based on _Raster Music Tracker_ originally by
 > Radek Sterba (RIP) with updates from Vin Samuel & Peter Dell.
 >
-> Splash screen photo: "Firefighter: Fireman in Action"
-> by Jean Beaufort (Public Domain).
+> Splash screen photo:
+> ["Firefighter: Fireman in Action" by Jean Beaufort](https://www.publicdomainpictures.net/en/view-image.php?image=452562&picture=firefighter)
+> (Public Domain).
 >
-> Splash screen firefighter badge: From "First Responders Three"
-> by Byron Songer (Public Domain).
+> Splash screen firefighter badge:
+> From ["First Responders Three" by Byron Songer](https://openclipart.org/detail/232353/first-responders-three)
+> (Public Domain).
 >
-> Splash screen fonts: "Echotopia" by Erik Kirtley
-> and "K.O. Activista" by deFharo (both SIL Open Font License).
+> Splash screen fonts: "Echotopia" by [Erik Kirtley](https://erikkirtley.com/)
+> and "K.O. Activista" by [deFharo](https://defharo.com/fonts/)
+> (both SIL Open Font License).
 >
+> Title and game font by Bill Kendrick.
+> Lowercase from ["Standstill" by Damien Guard](https://damieng.com/typography/zx-origins/standstill/)
+> 
 > Splash screen music: "Firefighter Theme" by Bill Kendrick.
 >
 > Level 7 by Edward

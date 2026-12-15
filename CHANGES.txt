@@ -8,7 +8,9 @@ https://www.newbreedsoftware.com/firefighter/
  * Graphics:
    * WIP - Multicolor graphics
  * Title:
-   * WIP - Mixed case on title screen
+   * Mixed case on title screen
+   * Lowercase from "Standstill" by Damien Guard
+     https://damieng.com/typography/zx-origins/standstill/
  * Under the hood:
    * Tile graphics font image can contain a color that
      indicates the a tile in the 2nd animation frame tileset

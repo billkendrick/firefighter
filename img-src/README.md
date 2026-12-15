@@ -7,7 +7,7 @@ for the Atari 8-bit.
 By Bill Kendrick <bill@newbreedsoftware.com>  
 https://www.newbreedsoftware.com/firefighter/
 
-Documented 2023-09-19 - 2026-10-12
+Documented 2023-09-19 - 2026-12-15
 
 ------------------------------------------------------------------------
 
@@ -36,7 +36,7 @@ Graphics.
 
  * "Echotopia" font
    * Source: https://fontlibrary.org/en/font/echotopia
-   * OFL (SIL Open Font License) by Erik Kirtley
+   * OFL (SIL Open Font License) by Erik Kirtley (https://erikkirtley.com/)
 
  * "K.O. Activista"
    * Source: https://fontlibrary.org/en/font/k-o-activista

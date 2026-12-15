@@ -115,9 +115,13 @@ void title_dlist = {
   &dlist
 };
 
-char * additional_levels[3] = {
+char * additional_credits[6] = {
+/* -------------------- */
   "additional levels by",
   "edward",
+  "",
+  "lowercase font by",
+  "damien guard",
   "",
 };
 
@@ -132,8 +136,8 @@ char show_title(void) {
   unsigned char siren_ctr1, siren_ctr2, siren_pitch, siren_doppler, siren_doppler_dir;
   unsigned char honk, plink, clock;
   unsigned int select_down, level_pos, hs_pos, select_down_wait;
-  unsigned int levels_by_wait;
-  unsigned char levels_by_idx;
+  unsigned int credits_wait;
+  unsigned char credits_idx;
   unsigned char option_down, cmd;
 
   /* FIXME: Screen setup could be moved to a function -bjk 2023.08.22 */
@@ -184,7 +188,7 @@ char show_title(void) {
   POKE(scr_mem + LINE_BY_1 + 17, 2 + 16 + 64);
   POKE(scr_mem + LINE_BY_1 + 18, 6 + 16 + 64);
 
-  draw_text(additional_levels[0], scr_mem + LINE_BY_2);
+  draw_text(additional_credits[0], scr_mem + LINE_BY_2);
 
   /* Help section 1 */
   draw_text("Lead to EXIT. Put out fire. Wall. Pipes.", scr_mem + LINE_HELP_1 + 0);
@@ -309,8 +313,8 @@ char show_title(void) {
   select_down = 0;
   select_down_wait = 0;
   option_down = 0;
-  levels_by_wait = 0;
-  levels_by_idx = 0;
+  credits_wait = 0;
+  credits_idx = 0;
   cmd = CMD_PLAY;
 
   /* (Eat any input) */
@@ -441,16 +445,16 @@ char show_title(void) {
     }
 #endif
 
-    /* Handle rotating level credits line */
-    levels_by_wait++;
-    if (levels_by_wait > 10240) {
-      levels_by_wait = 0;
-      levels_by_idx++;
-      if (levels_by_idx >= sizeof(additional_levels) / sizeof(char *)) {
-        levels_by_idx = 0;
+    /* Handle rotating the "additional credits" line */
+    credits_wait++;
+    if (credits_wait > 10240) {
+      credits_wait = 0;
+      credits_idx++;
+      if (credits_idx >= sizeof(additional_credits) / sizeof(char *)) {
+        credits_idx = 0;
       }
       bzero(scr_mem + LINE_BY_2, 20);
-      draw_text(additional_levels[levels_by_idx], scr_mem + LINE_BY_2 + 10 - (strlen(additional_levels[levels_by_idx]) >> 1));
+      draw_text(additional_credits[credits_idx], scr_mem + LINE_BY_2 + 10 - (strlen(additional_credits[credits_idx]) >> 1));
     }
 
     /* Play menu control "plink" sound */
