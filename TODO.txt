@@ -4,9 +4,10 @@ Firefighting game for the Atari 8-bit
 Bill Kendrick <bill@newbreedsoftware.com>
 https://www.newbreedsoftware.com/firefighter/
 
-2023-08-18 - 2026-12-14
+2023-08-18 - 2026-12-15
 
  * Multicolor update fixes:
+   + Red color throbs everywhere on title screen
    + Player can walk through fire
    + Possibly other fire &/or water bugs?
    + Update screenshot & docs

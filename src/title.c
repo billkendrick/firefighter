@@ -193,7 +193,7 @@ char show_title(void) {
   draw_text(additional_levels[0], scr_mem + LINE_BY_2);
 
   /* Help section 1 */
-  draw_text("LEAD TO EXIT. PUT OUT FIRE. WALL. PIPES.", scr_mem + LINE_HELP_1 + 0);
+  draw_text("Lead to EXIT. Put out fire. Wall. Pipes.", scr_mem + LINE_HELP_1 + 0);
 
   draw_item(LINE_HELP_1 + 40 + 0, CIVILIAN);
   draw_item(LINE_HELP_1 + 40 + 2, CIVILIAN);
@@ -219,7 +219,7 @@ char show_title(void) {
   draw_item(LINE_HELP_1 + 40 + 38, PIPE_UP_LEFT);
 
   /* Help section 2 */
-  draw_text("PUSH CRATES&OIL. AX BREAKS CRATES&PIPES.", scr_mem + LINE_HELP_2 + 0);
+  draw_text("Push crates&oil. Ax breaks crates&pipes.", scr_mem + LINE_HELP_2 + 0);
 
   draw_item(LINE_HELP_2 + 40 + 4, FIREFIGHTER_RIGHT);
   draw_item(LINE_HELP_2 + 40 + 6, CRATE);
@@ -234,7 +234,7 @@ char show_title(void) {
   draw_item(LINE_HELP_2 + 40 + 38, GASLEAK_RIGHT);
 
   /* Help section 3 */
-  draw_text("TURN VALVE. OIL&LEAKS EXPLODE! PUSH EXIT", scr_mem + LINE_HELP_3 + 0);
+  draw_text("Turn valve. Oil&leaks explode! Push EXIT", scr_mem + LINE_HELP_3 + 0);
 
   draw_item(LINE_HELP_3 + 40 + 2, PIPE_LEFT_RIGHT);
   draw_item(LINE_HELP_3 + 40 + 4, VALVE_OPEN);
@@ -250,24 +250,25 @@ char show_title(void) {
 
   /* Control instructions */
   show_controls();
-  draw_text("TO SPRAY.", scr_mem + LINE_CONTROLS + 80 + 16);
+  draw_text("To spray.", scr_mem + LINE_CONTROLS + 80 + 16);
 
   /* Title screen control instructions */
-  draw_text("START/FIRE: BEGIN - OPTION: SWAP STICKS", scr_mem + LINE_START + 0);
+  draw_text("START/FIRE: Begin - OPTION: Swap sticks", scr_mem + LINE_START + 0);
   draw_text_inv("START", scr_mem + LINE_START + 0);
   draw_text_inv("FIRE", scr_mem + LINE_START + 6);
   POKE(scr_mem + LINE_START + 19, INV_PREFIX_BAR);
   draw_text_inv("OPTION", scr_mem + LINE_START + 20);
 
 #ifdef DISK
-  draw_text("SELECT: STARTING LEVEL -- - HELP/?: INFO", scr_mem + LINE_LEVEL);
+  draw_text("SELECT: Starting level -- - HELP/?: Info", scr_mem + LINE_LEVEL);
   draw_text_inv("SELECT", scr_mem + LINE_LEVEL);
+  POKE(scr_mem + LINE_LEVEL + 27, INV_PREFIX_BAR);
   draw_text_inv("HELP", scr_mem + LINE_LEVEL + 28);
   draw_text_inv("?", scr_mem + LINE_LEVEL + 33);
   level_pos = LINE_LEVEL + 23; /* FIXME #define */
 #else
   POKE(scr_mem + LINE_LEVEL + 6, INV_PREFIX_BAR);
-  draw_text("SELECT: STARTING LEVEL --", scr_mem + LINE_LEVEL + 7);
+  draw_text("SELECT: Starting level --", scr_mem + LINE_LEVEL + 7);
   draw_text_inv("SELECT", scr_mem + LINE_LEVEL + 7);
   level_pos = LINE_LEVEL + 30; /* FIXME #define */
 #endif
@@ -276,12 +277,12 @@ char show_title(void) {
 
   /* High score */
 #ifdef DISK
-  draw_text("HIGH SCORE: ------ --- - H: HIGH SCORES", scr_mem + LINE_HIGH + 0);
+  draw_text("High Score: ------ --- - H: High scores", scr_mem + LINE_HIGH + 0);
   POKE(scr_mem + LINE_HIGH + 24, INV_PREFIX_BAR);
   draw_text_inv("H", scr_mem + LINE_HIGH + 25);
   hs_pos = LINE_HIGH + 12; /* FIXME #define */
 #else
-  draw_text("HIGH SCORE: ------ ---", scr_mem + LINE_HIGH + 9);
+  draw_text("High Score: ------ ---", scr_mem + LINE_HIGH + 9);
   hs_pos = LINE_HIGH + 21; /* FIXME #define */
 #endif
 
@@ -504,11 +505,11 @@ char show_title(void) {
 /* Show controls (based on the setting choice) */
 void show_controls(void) {
   if (main_stick == STICK_LEFT) {
-    draw_text("USE LEFT JOYSTICK TO MOVE. ", scr_mem + LINE_CONTROLS + 7);
-    draw_text("USE RIGHT STICK (OR LEFT STICK + FIRE)", scr_mem + LINE_CONTROLS + 40 + 1);
+    draw_text("Use Left joystick to move. ", scr_mem + LINE_CONTROLS + 7);
+    draw_text("Use Right stick (or Left stick + Fire)", scr_mem + LINE_CONTROLS + 40 + 1);
   } else {
-    draw_text("USE RIGHT JOYSTICK TO MOVE.", scr_mem + LINE_CONTROLS + 7);
-    draw_text("USE LEFT STICK (OR RIGHT STICK + FIRE)", scr_mem + LINE_CONTROLS + 40 + 1);
+    draw_text("USE Right joystick to move.", scr_mem + LINE_CONTROLS + 7);
+    draw_text("Use Left stick (or Right stick + Fire)", scr_mem + LINE_CONTROLS + 40 + 1);
   }
 }
 
