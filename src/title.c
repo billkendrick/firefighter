@@ -5,7 +5,7 @@
   Bill Kendrick <bill@newbreedsoftware.com>
   https://www.newbreedsoftware.com/firefighter/
 
-  2023-08-13 - 2026-12-14
+  2023-08-13 - 2026-12-15
 */
 
 #include <atari.h>
@@ -151,21 +151,15 @@ char show_title(void) {
   OS.chbas = (unsigned char) ((unsigned int) fonttext_data / 256);
   PAGE6.font = (unsigned char) ((unsigned int) fontshap_data / 256);
 
-  /* Set color palette */
+  /* Set color palette for top lines (before first DLI) */
   OS.color0 = DEF_TITLE_TEXT;
   OS.color1 = DEF_COLOR_GREEN;
   OS.color2 = DEF_COLOR_GREY;
   OS.color3 = DEF_COLOR_RED;
   OS.color4 = DEF_COLOR_GREY;
 
-  PAGE6.color_bak = 0;
   PAGE6.color_fire = DEF_COLOR_FIRE; // fire yellow
-  PAGE6.color_green = DEF_COLOR_GREEN; // medium green
-  PAGE6.color_blue = DEF_COLOR_BLUE; // medium blue
-
   PAGE6.fire_flicker = 0x0F;
-
-  PAGE6.anim = ANIM_ENABLE; // enable animation
 
   /* Enable DLI rotuine */
   ANTIC.nmien = NMIEN_VBI;

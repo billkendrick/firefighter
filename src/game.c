@@ -574,8 +574,8 @@ void setup_game_screen(void) {
   OS.sdlst = dlist;
 
   /* Set up color & font values for DLI */
+  default_colors_enable_anim();
   OS.chbas = (unsigned char) ((unsigned int) fonttext_data / 256);
-
   PAGE6.font = (unsigned char) ((unsigned int) fontshap_data / 256);
 
   OS.color0 = DEF_TITLE_TEXT;

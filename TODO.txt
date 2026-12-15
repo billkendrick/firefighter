@@ -7,7 +7,7 @@ https://www.newbreedsoftware.com/firefighter/
 2023-08-18 - 2026-12-15
 
  * Multicolor update fixes:
-   + Red color throbs everywhere on title screen
+   + #define consts for PAGE6.fire_flicker
    + Player can walk through fire
    + Possibly other fire &/or water bugs?
    + Update screenshot & docs

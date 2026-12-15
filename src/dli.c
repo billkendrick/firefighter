@@ -5,7 +5,7 @@
   Bill Kendrick <bill@newbreedsoftware.com>
   https://www.newbreedsoftware.com/firefighter/
 
-  2023-08-13 - 2026-12-14
+  2023-08-13 - 2026-12-15
 */
 
 #include <atari.h>
@@ -219,14 +219,17 @@ void dli_title(void) {
 
   asm("sta %w", (unsigned)&ANTIC.wsync);
 
-  /* Different color palette for the title area */
-  asm("lda %w", (unsigned)&PAGE6.color_green); // <== Medium green
+  /* Color palette for the text zones of the title area */
+  asm("lda #%b", (unsigned)DEF_COLOR_RED);
+  asm("sta %w", (unsigned)&GTIA_WRITE.colpf0);
+
+  asm("lda #%b", (unsigned)DEF_COLOR_GREEN);
   asm("sta %w", (unsigned)&GTIA_WRITE.colpf1);
 
-  asm("lda %w", (unsigned)&PAGE6.color_blue); // <== Medium blue
+  asm("lda #%b", (unsigned)DEF_COLOR_BLUE);
   asm("sta %w", (unsigned)&GTIA_WRITE.colpf2);
 
-  asm("lda %w", (unsigned)&PAGE6.color_bak); // <== Background color (black)
+  asm("lda #0"); /* black */
   asm("sta %w", (unsigned)&GTIA_WRITE.colbk);
 
   asm("lda # <%v", dli_title1);
@@ -368,6 +371,7 @@ void dli_title3(void) {
   /* Push registers */
   asm("pha");
 
+  /* set font (text) */
   asm("lda %w", (unsigned)&OS.chbas);
   asm("sta %w", (unsigned)&ANTIC.chbase);
 
@@ -398,7 +402,7 @@ void dli_vbi_title(void) {
   asm("lda %w", (unsigned)&OS.rtclok[2]);
   asm("lsr"); // Slow it down
   asm("lsr");
-  asm("and %w", (unsigned)&PAGE6.anim); // Truncate all but "8" bit (0x08 in normal situations)
+  asm("and #%b", (unsigned)ANIM_ENABLE); // Truncate all but "8" bit (0x08 in normal situations)
   asm("adc %w", (unsigned)&PAGE6.font); // Add the character set base (is there a better way of doing this? -bjk 2023.08.13)
   asm("adc #2"); // Add offset into top-half font
   asm("sta %w", (unsigned)&PAGE6.font_top); // Store it, for the main DLI and DLI #1 to use
