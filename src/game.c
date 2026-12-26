@@ -1242,7 +1242,7 @@ unsigned char try_move(unsigned char want_x, unsigned char want_y, unsigned char
     }
   } else if ((shape == PIPE_UP_DOWN || shape == PIPE_LEFT_RIGHT) && have_ax) {
     /* Break a pipe with the ax (downside of having it!) */
-    set_shape(want_x, want_y, shape + 1);
+    set_shape(want_x, want_y, shape + 2);
     if (score >= SCORE_PIPE_BREAK_DEDUCTION) {
       score -= SCORE_PIPE_BREAK_DEDUCTION;
     }
