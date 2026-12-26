@@ -115,16 +115,17 @@ void title_dlist = {
   &dlist
 };
 
-char * additional_credits[9] = {
+char * credits[10] = {
 /* -------------------- */
-  "music by",
+  "code and graphics",
+  "bill kendrick",
+  "music",
   "will kendrick",
-  "",
-  "additional levels by",
+  "additional levels",
   "edward",
-  "",
-  "lowercase font by",
+  "lowercase font",
   "damien guard",
+  "",
   "",
 };
 
@@ -181,17 +182,11 @@ char show_title(void) {
   OS.critic = 0;
 
   /* Title & Credits */
-  draw_text("New Breed Software presents:", scr_mem + 6);
+  draw_text("2026 New Breed Software presents:", scr_mem + 3);
   draw_text("@ FIREFIGHTER! @", scr_mem + 40 + 2);
 
-  draw_text("bill kendrick", scr_mem + LINE_BY_1 + 1);
-  /* "2026" */
-  POKE(scr_mem + LINE_BY_1 + 15, 2 + 16 + 64);
-  POKE(scr_mem + LINE_BY_1 + 16, 0 + 16 + 64);
-  POKE(scr_mem + LINE_BY_1 + 17, 2 + 16 + 64);
-  POKE(scr_mem + LINE_BY_1 + 18, 6 + 16 + 64);
-
-  draw_text(additional_credits[0], scr_mem + LINE_BY_2 + 10 - (strlen(additional_credits[credits_idx]) >> 1));
+  draw_text(credits[0], scr_mem + LINE_BY_1 + 10 - (strlen(credits[0]) >> 1));
+  draw_text(credits[1], scr_mem + LINE_BY_2 + 10 - (strlen(credits[1]) >> 1));
 
   /* Help section 1 */
   draw_text("Lead to EXIT. Put out fire. Wall. Pipes.", scr_mem + LINE_HELP_1 + 0);
@@ -448,16 +443,17 @@ char show_title(void) {
     }
 #endif
 
-    /* Handle rotating the "additional credits" line */
+    /* Handle rotating the credits lines */
     credits_wait++;
     if (credits_wait > 10240) {
       credits_wait = 0;
-      credits_idx++;
-      if (credits_idx >= sizeof(additional_credits) / sizeof(char *)) {
+      credits_idx += 2;
+      if (credits_idx >= sizeof(credits) / sizeof(char *)) {
         credits_idx = 0;
       }
-      bzero(scr_mem + LINE_BY_2, 20);
-      draw_text(additional_credits[credits_idx], scr_mem + LINE_BY_2 + 10 - (strlen(additional_credits[credits_idx]) >> 1));
+      bzero(scr_mem + LINE_BY_1, 40);
+      draw_text(credits[credits_idx], scr_mem + LINE_BY_1 + 10 - (strlen(credits[credits_idx]) >> 1));
+      draw_text(credits[credits_idx + 1], scr_mem + LINE_BY_2 + 10 - (strlen(credits[credits_idx + 1]) >> 1));
     }
 
     /* Play menu control "plink" sound */
