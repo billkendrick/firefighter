@@ -41,7 +41,7 @@ FEAT_EFFECTVIBRATO		= 0		;(0 times)
 FEAT_EFFECTFSHIFT		= 0		;(0 times)
 ; --------END--------
 ; RMT4 file exported as relocatable source code
-; Original size: $061a bytes @ $4000
+; Original size: $062c bytes @ $4000
 
 .export RMT_SONG_DATA
 .proc RMT_SONG_DATA
@@ -60,7 +60,7 @@ __ptrTracksTblLo:
 __ptrTracksTblHi:
     .word __TracksTblHi            ; start + $0055
 __ptrSong:
-    .word __SongData               ; start + $0596
+    .word __SongData               ; start + $05a8
 
 ; List of ptrs to instruments
 __InstrumentsTable:
@@ -69,7 +69,7 @@ __InstrumentsTable:
     .word __Instrument_2		; Hi-Hat open                     
     .word __Instrument_3		; Bass drum                       
     .word __Instrument_4		; Snare drum                      
-    .word __Instrument_5		; Bass tone 2 (bass table 2)      
+    .word __Instrument_5		; That Sounds Fine                
 
 __TracksTblLo:
     .byte <__Track_00,<__Track_01,<__Track_02,<__Track_03,<__Track_04,<__Track_05,<__Track_06,<__Track_07
@@ -115,7 +115,9 @@ __Instrument_4:
     .byte $18,$08,$77,$18,$08,$66,$18,$08,$55,$18,$08,$44,$18,$08,$33,$18
     .byte $08,$22,$18,$08,$22,$18,$08,$11,$18,$08,$00,$10,$00
 __Instrument_5:
-    .byte $0c,$0c,$0d,$0d,$00,$00,$40,$00,$00,$00,$00,$00,$00,$ff,$0e,$00
+    .byte $0c,$0c,$1f,$1f,$00,$00,$40,$00,$00,$00,$00,$00,$00,$44,$0a,$00
+    .byte $77,$0a,$00,$aa,$0a,$00,$cc,$0a,$00,$ff,$0a,$00,$66,$0a,$00,$55
+    .byte $0a,$00
 
 ; Track data
 __Track_00:
