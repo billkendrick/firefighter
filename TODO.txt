@@ -8,7 +8,8 @@ https://www.newbreedsoftware.com/firefighter/
 
  * Multicolor update fixes:
    + #define consts for PAGE6.fire_flicker
-   + Update screenshot & docs
+   + Update screenshot
+   + Update fonts/README docs
 
  * More levels
 

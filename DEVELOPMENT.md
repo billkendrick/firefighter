@@ -7,7 +7,7 @@ game for the Atari 8-bit.
 By Bill Kendrick <bill@newbreedsoftware.com>  
 https://www.newbreedsoftware.com/firefighter/
 
-Developed 2023-08-13 - 2026-11-22
+Developed 2023-08-13 - 2026-12-26
 
 ------------------------------------------------------------------------
 
@@ -42,14 +42,20 @@ firetrucks in the US.  I finally also began adding the in-game objects.
 
 ### Tile Graphics
 
+The graphics in *Firefighter* evolved over time, from very simply, blocky,
+single-colored shapes to higher resolution multi-colored shapes.  This section
+documents how each variation was achieved.
+
+#### Plain `GRAPHICS 2` Mode
+
 Originally (as seen in the first few beta versions of the game), I opted to use
 mode 7 of the Atari's [ANTIC graphics processor](https://en.wikipedia.org/wiki/ANTIC),
 aka `GRAPHICS 2` in Atari BASIC.
 
 This mode generates very large text -- 20 characters wide by 12 characters tall --
 with each character being 8×8 pixels of a single color.  That totals 160×96 pixels
-on the screen, and hence an appearance similar to ANTIC mode 13 ($D), aka
-`GRAPHICS 7`.  Each character may be one of four colors, based on the two high-bits
+on the screen, and hence an appearance similar to ANTIC bitmapped graphics mode 13 ($D),
+aka `GRAPHICS 7`.  Each character may be one of four colors, based on the two high-bits
 of the screen data.
 
 Since 256 ÷ 4 = 64, this means only 64 shapes (of the 128 possible in a charater
@@ -71,14 +77,14 @@ uppercase characters for the small mode 2 text, and no alphanumeric characters a
 away with only a *single* 1KB character set for all of my needs!  (Actually, a pair
 of them, for animation; see below.)
 
-### Higher Resolution Via ANTIC Tricks
+#### Higher Resolution Via ANTIC Tricks
 
-However, I later decided to change the game screen to ANTIC mode 6 (aka `GRAPHICS 1`),
-which is very similar but each line is half as tall, resulting in twice as
-many lines (i.e., a screen that is 20 characters wide by 24 characters tall).
-By using *two* rows of text per row of the game map, this allowed for the
-shapes to be composed of twice as many pixels: 8×16 instead of 8×8.
-(This gives a 160×192 pixel appearance, similar to ANTIC mode 14 ($E),
+With version 0.1-beta10, I changed the game screen to ANTIC mode 6
+(aka `GRAPHICS 1`), which is very similar but each line is half as tall,
+resulting in twice as many lines (i.e., a screen that is 20 characters wide
+by 24 characters tall).  By using *two* rows of text per row of the game map,
+this allowed for the shapes to be composed of twice as many pixels: 8×16 instead
+of 8×8.  (This gives a 160×192 pixel appearance, similar to ANTIC mode 14 ($E),
 known in the Atari 400/800 era as `GRAPHICS 7+` or `GRAPHICS 7½`, and
 in the XL/XE era available as `GRAPHICS 15`.)
 
@@ -105,7 +111,7 @@ data (via LMS), every odd row shows the "top half" of a tile shape, and
 every even row shows the "bottom half".  Only 20 * 11 = 220 bytes of screen
 memory are needed, and the game logic continues to only need concern itself
 with a map that's 20×11 tiles in size.  (Note: In _Firefighter_, the game
-area is only 11 tiles high; there is a title and status line at the top of
+area is only 11 tiles high; there is a title and a status line at the top of
 the screen.)
 
 The Atari's powerful ANTIC graphics chip does the heavy lifting to display
@@ -113,12 +119,68 @@ the tile shapes with greater detail than a plain ANTIC mode 7 display could.
 Basically, the game went from looking like it was made of 160×96 pixels, to
 looking like it was 160×192!
 
-You might notice that the large mode 7 text used to display the "FIREFIGHTER"
-title at the top (and other messages between levels during the game) also uses
-the game's special font, but alphanumeric symbols appear (rather than random
-tile shapes from the game).  This is acheived by _not_ offsetting the character
-set at first; it first happens during the initial DLI routine. (That DLI routine
-also also changes some colors in the palette, at the top of the game area.)
+During this phase of development, the large mode 7 text used to display the
+"FIREFIGHTER" title at the top (and other messages between levels during the
+game) also used the game's special font, but alphanumeric symbols were shown
+(rather than random tile shapes from the game).  This was acheived by _not_
+offsetting the character set at first; it first happens during the initial
+DLI routine. (That DLI routine also changes some colors in the palette,
+at the top of the game area.)
+
+#### Multi-color Tiles
+
+Starting with version 0.2-beta1, the display was overhauled again.
+Rather than using monochrome tiles via ANTIC mode 7 (`GRAPHICS 2`)
+or ANTIC mode 6 (`GRAPHICS 1`), the game now uses ANTIC mode 4,
+a multi-colored text mode where each character is 4×8 pixels,
+and the screen is composed of 24 lines of 40 characters
+(just like ANTIC mode 2, `GRAPHICS 0`).  Each pixel may be one of
+three colors.  Again, unlike `GRAPHICS 0` text, there is no
+inverse-video.  Instead, when the high bit is set, one of the colors
+picks its color from another color register.  So like `GRAPHICS 1`
+and `2`, there are five possible colors (the background, plus 4
+foreground).
+
+Each tile cell in the game must now be made of four shapes:
+top left, top right, bottom left, and bottom right.  Since we
+still get the bottom half "for free" (by using separate full
+character sets for the top and bottom), this means each shape
+must be drawn across two characters: left half, and right half.
+
+Fortunately, this mode allows for 128 distinct characters,
+so we still get 64 unique shapes.  Unfortunately, this means
+there's no room for the text characters.  Therefore, I had to
+separated the text font into its own complete character set.
+However, while this uses an additional 1KiB (1,2024 bytes) of
+space, it did have the side effect of allowing lowercase characters
+to be shown in any ANTIC mode 2 (`GRAPHICS 0`) lines, such as
+the info lines on the title screen, and the status lne at the top
+of the game screen.
+
+I redrew all of the graphics in a full-color bitmap, and wrote a
+new tool to convert them to character set (font) data for the
+game to display.  Since some (but not all) of the characters are
+animated -- e.g., the water spray and fire are, but the bricks
+and boxes are not -- I added support to use a 6th color to declare
+when shapes in the second character set (the 2nd frame of animation)
+should remain identical to the first.
+
+I separated the text font into a new character set, and added lowercase
+characters.  They weren't great, and my friend Damien Guard suggested
+I use one of the many 8-bit computer fonts he's created.
+(See [fonts/README.md](fonts/README.md).)
+
+Every tile must now be drawn as two characters.  For example,
+instead of character 1 for a vertical pipe, it is now characters
+2 and 3 for the left and right halves.  Instead of character 16
+for a barrel, it's now characters 32 and 33.  And so on.
+The code was updated to account for these changes.
+
+Since no tile would ever have a different shape for its right half,
+when it comes to *reading* the screen to tell what shape is at
+a particular location, it's still sufficient to read a single byte.
+Their positions just need to be multiplied by 2.  (Using bit-shift
+is a quick way to achieve that -- "`x`" changes to "`x << 1`".)
 
 ### Display List Interrupt (DLI) Chaining (and Rainbow Fire)
 
