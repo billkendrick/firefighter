@@ -631,7 +631,6 @@ void draw_level(void) {
   /* Re-draw game title */
   draw_text("  @ FIREFIGHTER! @  ", scr_mem + 0);
 
-
   /* Draw the level itself! */
 
   /* (Old way, when levels were uncompressed) */
@@ -1251,30 +1250,38 @@ unsigned char try_move(unsigned char want_x, unsigned char want_y, unsigned char
     set_sound(2, 0, 0xA0, 6, 3);
   } else if (shape == DOOR || shape == EXIT1 || shape == EXIT2) {
     /* Door or exit */
-    char dir, x, y;
 
-    /* If any civilians are adjacent to player, save them! */
-    for (dir = 0; dir < 8; dir++) {
-      x = ply_x + dir_x[dir];
-      y = ply_y + dir_y[dir];
-      if (valid_dir(x, y, dir)) {
-        if (shape_at(x, y) == CIVILIAN) {
-          set_shape(x, y, BLANK);
-          score = score + SCORE_CIVILIAN_RESCUE;
-          draw_number(score, 6, scr_mem + 20 + 16);
-          drop_civilians(CIVILIAN_SAVED);
-          set_sound(50, -2, 0xA0, 15, 3);
+    if (civilians_remaining == 0) {
+      /* No more civilians remain; push a few seconds to exit
+         (avoids immediately exiting level after saving final
+         civilian, in case player wants to go back and put out
+         remaining fire) */
+      exiting++;
+    } else {
+      char dir, x, y, saved;
+
+      /* If any civilians are adjacent to player, save them! */
+      saved = 0;
+      for (dir = 0; dir < 8; dir++) {
+        x = ply_x + dir_x[dir];
+        y = ply_y + dir_y[dir];
+        if (valid_dir(x, y, dir)) {
+          if (shape_at(x, y) == CIVILIAN) {
+            set_shape(x, y, BLANK);
+            score = score + SCORE_CIVILIAN_RESCUE;
+            draw_number(score, 6, scr_mem + 20 + 16);
+            drop_civilians(CIVILIAN_SAVED);
+            set_sound(50, -2, 0xA0, 15, 3);
+            saved = 1;
+          }
         }
+      }
+
+      if (!saved) {
+        draw_text("RESCUE CIVILIANS", scr_mem + 2);
       }
     }
 
-    /* No more civilians remain; push a few seconds to exit
-       (avoids immediately exiting level after saving final
-       civilian, in case player wants to go back and put out
-       remaining fire) */
-    if (civilians_remaining == 0) {
-      exiting++;
-    }
   } else {
     /* Couldn't do anything! */
     return 0;
@@ -1393,4 +1400,3 @@ void default_colors_enable_anim(void) {
 
   PAGE6.anim = ANIM_ENABLE; // enable animation
 }
-

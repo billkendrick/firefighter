@@ -10,9 +10,6 @@ https://www.newbreedsoftware.com/firefighter/
    + #define consts for PAGE6.fire_flicker
    + Update screenshot & docs
 
- * Show "Rescue people" when hitting exit before
-   everyone is rescued
-
  * More levels
 
  * Level editor?
