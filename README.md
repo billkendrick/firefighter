@@ -1,10 +1,10 @@
-# Firefighter
+# ![FIREFIGHTER by Bill Kendrick](doc-img/firefighter.jpg)
 
 ### Version: 0.2-BETA1
 
 A twin-stick firefighting action game for the Atari 8-bit.
 
-Developed 2023-08-13 - 2026-12-15
+Developed 2023-08-13 - 2026-12-26
 
 ------------------------------------------------------------------------
 
@@ -69,6 +69,8 @@ Developed 2023-08-13 - 2026-12-15
 >
 > And some builds of the game include a high score table, accessible
 > via the `H` key.
+
+[![](doc-img/firefighter-title_0_2_beta1-t.png)](doc-img/firefighter-title_0_2_beta1.png)
 
 ------------------------------------------------------------------------
 

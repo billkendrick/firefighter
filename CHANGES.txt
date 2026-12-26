@@ -20,7 +20,8 @@ https://www.newbreedsoftware.com/firefighter/
      should just repeat the 1st one (i.e., it's not animated;
      that way, each static shape doesn't need to be drawn twice)
  * Documentation:
-   * TODO - Document how multicolor graphics work
+   * Documented how multicolor graphics work
+   * Added screenshots and title image to README
    * TODO - Document 'repeat' color in source image
 
 0.1-beta-11 (2026-11-22):
