@@ -5,7 +5,7 @@
   Bill Kendrick <bill@newbreedsoftware.com>
   https://www.newbreedsoftware.com/firefighter/
 
-  2023-08-13 - 2026-12-15
+  2023-08-13 - 2026-12-26
 */
 
 #include <atari.h>
@@ -115,8 +115,11 @@ void title_dlist = {
   &dlist
 };
 
-char * additional_credits[6] = {
+char * additional_credits[9] = {
 /* -------------------- */
+  "music by",
+  "will kendrick",
+  "",
   "additional levels by",
   "edward",
   "",

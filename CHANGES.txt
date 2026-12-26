@@ -10,6 +10,9 @@ https://www.newbreedsoftware.com/firefighter/
  * Gameplay:
    * Remind player to rescue civilians if pushing into Exit
      (door) without any nearby
+ * Splash:
+   * New music
+     by Will Kendrick
  * Title:
    * Mixed case on title screen
    * Lowercase from "Standstill" by Damien Guard
