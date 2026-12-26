@@ -11,7 +11,6 @@ https://www.newbreedsoftware.com/firefighter/
 
  * Multicolor update fixes:
    + #define consts for PAGE6.fire_flicker
-   + Fix explosions (e.g. level 5)
 
  * More levels
 

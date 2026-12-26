@@ -62,8 +62,8 @@ unsigned int scr_row_ptr[LEVEL_H] = {
 void start_level(void);
 void draw_score(void);
 void setup_game_screen(void);
-#define shape_at(x, y) (PEEK(scr_mem + 60 + scr_row_ptr[y] + (x << 1)))
-#define set_shape(x, y, s) POKE(scr_mem + 60 + scr_row_ptr[y] + (x << 1), (s)); POKE(scr_mem + 60 + scr_row_ptr[y] + ((x << 1) + 1), (s + 1))
+#define shape_at(x, y) (PEEK(scr_mem + 60 + scr_row_ptr[y] + ((x) << 1)))
+#define set_shape(x, y, s) { POKE(scr_mem + 60 + scr_row_ptr[y] + ((x) << 1), (s)); POKE(scr_mem + 60 + scr_row_ptr[y] + (((x) << 1) + 1), ((s) + 1)); }
 #define obstacle(s) ((s) != 0 && (s) != AX)
 void draw_level(void);
 void cellular_automata(void);
@@ -896,7 +896,7 @@ unsigned char valid_dir(unsigned char x, unsigned char y, unsigned char dir) {
  *
  * @param unsigned char c - Object shape to test for flammability
  * @param unsigned char - Fire shape to draw on the screen
- *   (FIRE_SM, FIRE_MD, or FIRE_LG),
+ *   (FIRE_SM or FIRE_LG),
  *   or FIRE_INFLAM if the shape is not flammable (don't spread fire),
  *   or FIRE_XLG if the shape is explosive
  */
