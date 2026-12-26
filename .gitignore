@@ -16,3 +16,4 @@ disk/SILH.DAT
 fonts/fireshap.fnt
 src/player.inc
 obj/player.sym
+.*.swp

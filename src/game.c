@@ -5,7 +5,7 @@
   Bill Kendrick <bill@newbreedsoftware.com>
   https://www.newbreedsoftware.com/firefighter/
 
-  2023-08-15 - 2026-12-14
+  2023-08-15 - 2026-12-26
 */
 
 #include <atari.h>
@@ -197,14 +197,9 @@ void start_game(void) {
     else
       stick = (OS.stick1 ^ 0x0F);
 
-#define STK_BIT_RIGHT 8
-#define STK_BIT_LEFT 4
-#define STK_BIT_DOWN 2
-#define STK_BIT_UP 1
-
     if (OS.strig0) {
       /* (Left stick, without trigger, to move) */
-      if (stick & STK_BIT_RIGHT) {
+      if (stick & JOY_RIGHT_MASK) {
         ply_dir = 1;
         if (ply_x < (LEVEL_W - 1)) {
           want_x++;
@@ -212,7 +207,7 @@ void start_game(void) {
           push_x++;
         }
       }
-      if (stick & STK_BIT_LEFT) {
+      if (stick & JOY_LEFT_MASK) {
         ply_dir = 0;
         if (ply_x > 0) {
           want_x--;
@@ -220,14 +215,14 @@ void start_game(void) {
           push_x--;
         }
       }
-      if (stick & STK_BIT_DOWN) {
+      if (stick & JOY_DOWN_MASK) {
         if (ply_y < (LEVEL_H - 1)) {
           want_y++;
           push_y++;
           push_y++;
         }
       }
-      if (stick & STK_BIT_UP) {
+      if (stick & JOY_UP_MASK) {
         if (ply_y > 0) {
           want_y--;
           push_y--;
