@@ -542,6 +542,16 @@ In 2026, Gianluca GP Renzi created _RITMO_, a cross-platform _Qt_-based fork:
 https://github.com/gianlucarenzi/RITMO-Music-Tracker.  This meant I could
 create music with (relative) ease on my Linux-desktop based development system.
 
+I composed a short tune in _RITMO_ myself, which was included in the splash
+screen on the disk version of 0.1-beta11.  My son Will created a brand new tune
+using _MuseScore Studio_ (https://musescore.org/) and walked me through
+the transcription process in _RITMO_.  The new tune was included in 0.2-beta1,
+[`firefite_new.rmt`](music/firefite_new.rmt).  (A MIDI file version of the
+original score is also included in the source archive,
+[`Firefighter_remix.mid`](music/Firefighter_remix.mid).)
+
+#### Assembling Music
+
 _RITMO_ offers a way of exporting a song module (`.rmt`) directly to
 assembly language (`.asm`), which can be assembled into an object file and
 linked to an executable program.
