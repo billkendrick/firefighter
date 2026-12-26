@@ -50,6 +50,8 @@ Developed 2023-08-13 - 2026-12-26
 >
 > When fire spreads to oil barrels or gas leaking from pipes it will
 > cause an explosion, spreading even more fire.  Beware of chain reactions!
+> 
+> [![](doc-img/firefighter-level1_0_2_beta1-t.png)](doc-img/firefighter-level1_0_2_beta1.png) [![](doc-img/firefighter-level6_0_2_beta1-t.png)](doc-img/firefighter-level6_0_2_beta1.png)
 
 ------------------------------------------------------------------------
 
@@ -69,8 +71,8 @@ Developed 2023-08-13 - 2026-12-26
 >
 > And some builds of the game include a high score table, accessible
 > via the `H` key.
-
-[![](doc-img/firefighter-title_0_2_beta1-t.png)](doc-img/firefighter-title_0_2_beta1.png)
+> 
+> [![](doc-img/firefighter-title_0_2_beta1-t.png)](doc-img/firefighter-title_0_2_beta1.png)
 
 ------------------------------------------------------------------------
 
