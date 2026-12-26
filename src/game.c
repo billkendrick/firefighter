@@ -434,7 +434,7 @@ void start_game(void) {
       PAGE6.color_green = 0x0A; // grey the green 
       PAGE6.color_blue = 0x06; // grey the blue
 
-      PAGE6.fire_flicker = 0x01; // reduce fire flicker
+      PAGE6.fire_flicker = FIRE_FLICKER_REDUCE;
 
       PAGE6.anim = ANIM_DISABLE; // disable animation
 
@@ -457,7 +457,7 @@ void start_game(void) {
   /* Are we done because of Game Over?  Wait for input before proceeding */
   if (game_over) {
     red_tint();
-    PAGE6.fire_flicker = 0x01; // reduce fire flicker
+    PAGE6.fire_flicker = FIRE_FLICKER_REDUCE;
 
     /* Eat any input */
     do {
@@ -1396,7 +1396,7 @@ void default_colors_enable_anim(void) {
   PAGE6.color_blue = DEF_COLOR_BLUE;
   PAGE6.color_bak = 0;
 
-  PAGE6.fire_flicker = 0x0F; // enable fire flicker
+  PAGE6.fire_flicker = FIRE_FLICKER_ENABLE;
 
   PAGE6.anim = ANIM_ENABLE; // enable animation
 }

@@ -166,7 +166,7 @@ char show_title(void) {
   OS.color4 = DEF_COLOR_GREY;
 
   PAGE6.color_fire = DEF_COLOR_FIRE; // fire yellow
-  PAGE6.fire_flicker = 0x0F;
+  PAGE6.fire_flicker = FIRE_FLICKER_ENABLE;
 
   /* Enable DLI rotuine */
   ANTIC.nmien = NMIEN_VBI;
@@ -191,7 +191,7 @@ char show_title(void) {
   POKE(scr_mem + LINE_BY_1 + 17, 2 + 16 + 64);
   POKE(scr_mem + LINE_BY_1 + 18, 6 + 16 + 64);
 
-  draw_text(additional_credits[0], scr_mem + LINE_BY_2);
+  draw_text(additional_credits[0], scr_mem + LINE_BY_2 + 10 - (strlen(additional_credits[credits_idx]) >> 1));
 
   /* Help section 1 */
   draw_text("Lead to EXIT. Put out fire. Wall. Pipes.", scr_mem + LINE_HELP_1 + 0);

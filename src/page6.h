@@ -1,11 +1,11 @@
 /*
-  Firefighter Page 6 struct and some color definitions
+  Firefighter Page 6 struct and some color & option definitions
 
   Firefighting game for the Atari 8-bit
   Bill Kendrick <bill@newbreedsoftware.com>
   https://www.newbreedsoftware.com/firefighter/
 
-  2026-10-11 - 2026-10-11
+  2026-10-11 - 2026-12-26
 */
 
 struct page6 {
@@ -32,3 +32,6 @@ struct page6 {
 #define DEF_COLOR_GREY 0x02 /* dark grey */
 
 #define DEF_COLOR_RED 0x46 /* red */
+
+#define FIRE_FLICKER_ENABLE 0x0F
+#define FIRE_FLICKER_REDUCE 0x01
