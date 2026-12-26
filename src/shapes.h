@@ -5,7 +5,7 @@
   Bill Kendrick <bill@newbreedsoftware.com>
   https://www.newbreedsoftware.com/firefighter/
 
-  2023-08-13 - 2026-11-27
+  2023-08-13 - 2026-12-26
 */
 
 #ifndef _SHAPES_H
@@ -62,6 +62,8 @@
 #define DOOR 52
 #define EXIT1 54
 #define EXIT2 56
+
+#define WATER_BIT 0b01000000
 
 #define WATER_N  70
 #define WATER_NW 120

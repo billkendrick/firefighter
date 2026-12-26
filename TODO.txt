@@ -4,12 +4,10 @@ Firefighting game for the Atari 8-bit
 Bill Kendrick <bill@newbreedsoftware.com>
 https://www.newbreedsoftware.com/firefighter/
 
-2023-08-18 - 2026-12-15
+2023-08-18 - 2026-12-26
 
  * Multicolor update fixes:
    + #define consts for PAGE6.fire_flicker
-   + Player can walk through fire
-   + Possibly other fire &/or water bugs?
    + Update screenshot & docs
 
  * Show "Rescue people" when hitting exit before

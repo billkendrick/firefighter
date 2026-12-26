@@ -716,7 +716,7 @@ void cellular_automata(void) {
             }
           }
         }
-      } else if (shape >= 64 && shape <= 128) {
+      } else if (shape & WATER_BIT) {
         /* Erase water */
         set_shape(x, y, BLANK);
       } else if (shape == CIVILIAN) {
@@ -1177,7 +1177,7 @@ unsigned char try_move(unsigned char want_x, unsigned char want_y, unsigned char
   shape = shape_at(want_x, want_y);
 
   /* Want to move to a new position */
-  if (!obstacle(shape) || (shape >= 32 + 128 && shape < 64 + 128) /* Water */) {
+  if (!obstacle(shape) || shape & WATER_BIT) {
     /* We can! Move there! */
 
     set_shape(ply_x, ply_y, BLANK);
