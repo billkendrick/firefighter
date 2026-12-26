@@ -5,7 +5,7 @@
   Bill Kendrick <bill@newbreedsoftware.com>
   https://www.newbreedsoftware.com/firefighter/
 
-  2023-09-19 - 2026-11-11
+  2023-09-19 - 2026-12-26
 */
 
 #include <atari.h>
@@ -133,16 +133,19 @@ void main(void) {
   do {
   } while (OS.strig0 == 1 && OS.strig1 == 1 && OS.ch == 255 && GTIA_READ.consol == 7);
 
-  for (i = 0; i < 16; i++) {
+  for (i = 0; i < 128; i++) {
+      unsigned char j;
+
       /* Fade the music out along with the screen
          (`rmt.s` exports `RMT_GLOBALVOLUMEFADE` of `src/player.inc` as `rmt_global_volume_fade`) */
-      rmt_global_volume_fade = (i << 4);
+      rmt_global_volume_fade = i << 1;
+      j = i >> 3;
 
-      OS.color4 = i;
-      OS.pcolr0 = i;
-      OS.pcolr1 = i;
-      OS.pcolr2 = i;
-      OS.pcolr3 = i;
+      OS.color4 = j;
+      OS.pcolr0 = j;
+      OS.pcolr1 = j;
+      OS.pcolr2 = j;
+      OS.pcolr3 = j;
 
       /* Wait until the next VBI has occurred (throttle this for-loop) */
       x = OS.rtclok[2];
